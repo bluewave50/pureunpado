@@ -637,7 +637,7 @@
       <div class="dateline">
         <span class="issue">부동산·실무·복지 편</span>
         <span>2026년 12월 17일 목요일</span>
-        <span>읽을거리 여섯 편</span>
+        <span>읽을거리 1편 (순차 공개 중)</span>
       </div>
 
       <p class="cover-kicker">푸른 파도 매거진 · 세 가지 테마 중 푸른 파도</p>
@@ -671,7 +671,7 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-kicker">이번 호</p>
-        <h2 class="sec-title">이번 주에 읽어 두면 좋은 여섯 편</h2>
+        <h2 class="sec-title">이번 주에 먼저 읽어 두면 좋은 글</h2>
         <p class="sec-lead">
           제목을 누르시면 글이 크게 열립니다. 글마다 맨 아래에 그 글과 함께 쓰기 좋은 자료를 확인하실 수 있는 안내가 붙어 있습니다.
         </p>
@@ -683,8 +683,8 @@
         <button type="button" class="chip" data-filter="practice" aria-pressed="false">실무 <span class="cnt">0</span></button>
         <button type="button" class="chip" data-filter="benefit" aria-pressed="false">복지·혜택 <span class="cnt">1</span></button>
       </div>
-      <p class="filter-note" id="filterNote" aria-live="polite">여섯 편을 모두 보여 드리고 있습니다.</p>
-      <noscript><p class="filter-note">이 화면에서는 분류 단추가 동작하지 않습니다. 여섯 편을 모두 보여 드립니다.</p></noscript>
+      <p class="filter-note" id="filterNote" aria-live="polite">현재 공개된 1편을 보여 드리고 있습니다. (부동산·실무 글은 검증 후 순차 공개)</p>
+      <noscript><p class="filter-note">이 화면에서는 분류 단추가 동작하지 않습니다. 현재 공개된 1편을 보여 드립니다.</p></noscript>
 
       <div class="posts" id="posts-grid">
 
@@ -920,7 +920,7 @@
     });
     if(note){
       note.textContent = (key === 'all')
-        ? '여섯 편을 모두 보여 드리고 있습니다.'
+        ? '현재 공개된 1편을 보여 드리고 있습니다. (부동산·실무 글은 검증 후 순차 공개)'
         : NAMES[key] + ' ' + shown + '편을 보여 드리고 있습니다.';
     }
   }
