@@ -95,7 +95,6 @@
     .brand-name{font-size:1.04rem}
   }
   @media (max-width:380px){ .mnav a:last-child{display:none} }
-  @media (max-width:520px){ .mnav a[href="#channels"]{display:none} }
 
   /* ===== 표지 ===== */
   .cover{position:relative;overflow:hidden;border-bottom:1px solid var(--rule)}
@@ -432,41 +431,6 @@
   .prin h3{font-size:1rem;font-weight:700;color:var(--blue-deep);margin:7px 0 7px;letter-spacing:-0.01em}
   .prin p{font-size:.94rem;color:var(--ink-2);line-height:1.85}
 
-  /* ===== 채널 ===== */
-  .chan-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:26px}
-  @media (min-width:820px){ .chan-grid{grid-template-columns:repeat(3,1fr);gap:20px} }
-  .chan-grid--single{max-width:560px;grid-template-columns:1fr}
-  .chan{
-    background:var(--white);border:1px solid var(--rule);border-radius:3px;
-    padding:20px 20px 16px;display:flex;flex-direction:column;
-  }
-  .chan-top{display:flex;align-items:center;gap:11px}
-  .chan-ico{
-    width:38px;height:38px;flex:none;border-radius:3px;
-    display:flex;align-items:center;justify-content:center;
-    background:var(--blue-soft);color:var(--blue);
-  }
-  .chan-ico svg{width:20px;height:20px}
-  .chan-top h3{font-size:.98rem;font-weight:700;color:var(--blue-deep);letter-spacing:-0.01em;line-height:1.4}
-  .chan-handle{font-size:.82rem;color:var(--ink-3);margin-top:2px}
-  .chan p.about{font-size:.93rem;color:var(--ink-2);line-height:1.82;margin-top:14px}
-  .chan-foot{
-    margin-top:auto;padding-top:14px;border-top:1px solid var(--rule-2);
-    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  }
-  .pill{
-    display:inline-flex;align-items:center;gap:6px;
-    font-size:.75rem;font-weight:600;color:var(--ink-3);
-    background:var(--paper-2);border:1px solid var(--rule);padding:4px 10px;border-radius:2px;
-  }
-  .pill i{width:6px;height:6px;border-radius:50%;background:#C6952F;display:block}
-  .chan-link{
-    display:inline-flex;align-items:center;gap:5px;
-    color:var(--blue);font-size:.85rem;font-weight:600;min-height:40px;
-  }
-  .chan-link svg{width:13px;height:13px}
-  .chan-link:hover{color:var(--blue-deep)}
-
   /* ===== 잠자리 옛날이야기 오디오방 ===== */
   .night{
     background:linear-gradient(180deg,#F8F5EC 0%,#EFEBE0 100%);
@@ -712,7 +676,6 @@
     <nav class="mnav" aria-label="매거진 메뉴">
       <a href="#posts">이번 호 글</a>
       <a href="#topics">주제</a>
-      <a href="#channels">채널</a>
       <a href="#about">매거진 소개</a>
     </nav>
   </div>
@@ -804,7 +767,7 @@
         <p class="sec-kicker">이번 호</p>
         <h2 class="sec-title">이번 주에 먼저 읽어 두면 좋은 글</h2>
         <p class="sec-lead">
-          제목을 누르시면 글이 크게 열립니다. 글마다 맨 아래에 그 글과 함께 쓰기 좋은 자료를 확인하실 수 있는 안내가 붙어 있습니다.
+          제목을 누르시면 글이 크게 열립니다.
         </p>
       </div>
 
@@ -872,38 +835,6 @@
     </div>
   </section>
 
-  <!-- ===== 채널 ===== -->
-  <section class="block" id="channels">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-kicker">채널 안내</p>
-        <h2 class="sec-title">푸른 파도를 만나는 곳</h2>
-        <p class="sec-lead">
-          글로 천천히, 확인한 내용을 차곡차곡 올립니다. 홈페이지와 티스토리에서 푸른 파도를 만나실 수 있습니다.
-        </p>
-      </div>
-      <div class="chan-grid chan-grid--single">
-        <article class="chan">
-          <div class="chan-top">
-            <div class="chan-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M4 6.8A2.8 2.8 0 016.8 4h10.4A2.8 2.8 0 0120 6.8v10.4A2.8 2.8 0 0117.2 20H6.8A2.8 2.8 0 014 17.2V6.8Z" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 9.5v5M12 8.5v7M16.5 11v3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-            </div>
-            <div>
-              <h3>티스토리</h3>
-            </div>
-          </div>
-          <p class="about">푸른 파도의 글을 티스토리에도 차례로 올립니다. 새 글이 올라오면 이 자리에서 바로 이어집니다.</p>
-          <div class="chan-foot">
-            <span class="pill"><i></i> 개설 · 글 준비 중</span>
-            <a class="chan-link" href="https://pureunpado.tistory.com/">블로그 보기
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <footer>
@@ -926,7 +857,7 @@
           푸른 파도는 부동산 이야기와 일상 건강, 복지 — 세 가지 주제로 생활에서 자주 부딪히는 일을 글로 정리하는 매거진입니다.
         </p>
         <p class="foot-notice">
-          이 매거진에서는 물건을 직접 팔거나 결제를 받지 않습니다. 글 아래 안내는 자료를 확인하실 수 있는 판매처로 이어지는 자리이며, 지금은 연결을 준비하고 있습니다.
+          이 매거진에서는 물건을 직접 팔거나 결제를 받지 않습니다.
         </p>
         <p class="foot-notice">
           <b>면책 안내</b> — 본 글은 공개된 법령과 정부 발표를 바탕으로 정리한 <strong>단순 참고용 일반 정보</strong>입니다. 법령·제도는 언제든지 개정되거나 변경될 수 있으므로 공식적인 법적 판단이나 근거로 인용하실 수 없으며, 본 사이트는 제공된 정보의 이용 결과에 대해 일체의 법적 책임을 지지 않습니다. 구체적인 사안은 관할 기관이나 대한법률구조공단(132) 등 법률 전문가와 확인하시기 바랍니다.
@@ -936,7 +867,6 @@
         <a href="#posts">이번 호 글</a>
         <a href="#topics">다루는 주제</a>
         <a href="#about">매거진 소개</a>
-        <a href="#channels">채널 안내</a>
         <a href="#top">맨 위로</a>
       </nav>
     </div>
