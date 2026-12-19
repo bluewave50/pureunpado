@@ -670,6 +670,26 @@
   .post[data-cat="benefit"]{--cat:var(--benefit);--cat-soft:var(--benefit-soft)}
   .cover::before{background:radial-gradient(120% 80% at 80% 0%, #E1EEEB 0%, #F7F8F7 62%)}
   .theme[aria-current="true"] .dot,.theme[aria-pressed="true"] .dot{background:#7FC3B8}
+
+  /* ===== 글 복사 · 드래그 방지 (2026-12-19) ===== */
+  body, #posts, #posts-grid, .post, .post-head, .post-title, .post-sum, .post-foot,
+  .reader, .reader-panel, .reader-body, .reader-head, .reader-title, .reader-meta,
+  .reader-lede, .reader-body p, .reader-body li, .reader-body h3,
+  .reader-figure, .reader-table, .reader-box, .reader-disclaimer, .cta,
+  footer, .sec-title, .sec-lead, .topic, .topic-desc, .prin, .law-note{
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  input, textarea, select, [contenteditable="true"], [contenteditable=""]{
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
 </style>
 </head>
 <body>
@@ -1185,6 +1205,45 @@
     }, { rootMargin:'0px 0px -6% 0px', threshold:0.06 });
     targets.forEach(function(el){ io.observe(el); });
   }
+})();
+</script>
+
+<script>
+/* ===== 글 복사 · 드래그 · 우클릭 방지 (2026-12-19) =====
+   글 영역의 드래그 선택, 복사/잘라내기/붙여넣기, 우클릭 메뉴, 단축키(Ctrl/Cmd+C·X·V·A)를 막습니다.
+   입력창(input·textarea·select·contenteditable)은 예외로 두어 방해하지 않습니다.
+   버튼 클릭·모달 열기/닫기·스크롤·필터·링크 이동·GA4에는 영향을 주지 않습니다. */
+(function(){
+  'use strict';
+
+  function isEditable(el){
+    if(!el || el.nodeType !== 1) return false;
+    var tag = (el.tagName || '').toLowerCase();
+    if(tag === 'input' || tag === 'textarea' || tag === 'select') return true;
+    if(el.isContentEditable) return true;
+    return !!(el.closest && el.closest('input, textarea, select, [contenteditable="true"], [contenteditable=""]'));
+  }
+
+  function block(e){
+    if(isEditable(e.target)) return;
+    e.preventDefault();
+  }
+
+  document.addEventListener('copy', block, true);
+  document.addEventListener('cut', block, true);
+  document.addEventListener('paste', block, true);
+  document.addEventListener('selectstart', block, true);
+  document.addEventListener('contextmenu', block, true);
+  document.addEventListener('dragstart', block, true);
+
+  document.addEventListener('keydown', function(e){
+    if(!(e.ctrlKey || e.metaKey) || e.altKey) return;
+    if(isEditable(e.target)) return;
+    var k = (e.key || '').toLowerCase();
+    if(k === 'c' || k === 'x' || k === 'v' || k === 'a'){
+      e.preventDefault();
+    }
+  }, true);
 })();
 </script>
 </body>
