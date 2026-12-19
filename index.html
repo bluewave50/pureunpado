@@ -1097,18 +1097,21 @@
 
     out += '<div class="reader-rule"></div>';
     out += '<p class="reader-disclaimer">본 글은 공개된 법령과 정부 발표를 바탕으로 정리한 <strong>단순 참고용 일반 정보</strong>입니다. 법령·제도는 언제든지 개정되거나 변경될 수 있으므로 공식적인 법적 판단이나 근거로 인용하실 수 없으며, 본 사이트는 제공된 정보의 이용 결과에 대해 일체의 법적 책임을 지지 않습니다. 구체적인 사안은 관할 기관이나 대한법률구조공단(132) 등 법률 전문가와 확인하시기 바랍니다.</p>';
-    out += '<div class="cta">';
-    out += '<span class="cta-tag">함께 보기</span>';
-    out += '<p class="cta-title">이 글과 함께 쓰기 좋은 자료</p>';
-    if(a.product){
-      out += '<p class="cta-product">상품 예시: ' + esc(a.product) + '</p>';
+    /* 자료 판매처 연결 주소(a.url)가 있는 글에만 자료 안내 상자를 그린다 (2026-12-19) */
+    if(typeof a.url === 'string' && /^https?:\/\//.test(a.url)){
+      out += '<div class="cta">';
+      out += '<span class="cta-tag">함께 보기</span>';
+      out += '<p class="cta-title">이 글과 함께 쓰기 좋은 자료</p>';
+      if(a.product){
+        out += '<p class="cta-product">상품 예시: ' + esc(a.product) + '</p>';
+      }
+      out += '<a class="cta-go" href="' + esc(a.url).replace(/"/g, '%22') + '" target="_blank" rel="noopener noreferrer">';
+      out += '<span>판매처에서 자료 보기</span>';
+      out += '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h10M9 4.5 12.5 8 9 11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      out += '</a>';
+      out += '<p class="cta-note">이 매거진은 자료를 직접 팔지 않습니다. 위 단추를 누르면 자료를 확인하실 수 있는 판매처로 이어집니다.</p>';
+      out += '</div>';
     }
-    out += '<button type="button" class="cta-go" data-coming="자료 판매처 연결을 준비하고 있습니다. 준비되면 이 자리에서 바로 열립니다.">';
-    out += '<span>판매처에서 자료 보기</span>';
-    out += '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h10M9 4.5 12.5 8 9 11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    out += '</button>';
-    out += '<p class="cta-note">이 매거진은 자료를 직접 팔지 않습니다. 위 단추를 누르면 자료를 확인하실 수 있는 판매처로 이어집니다. 연결 주소는 준비 중입니다.</p>';
-    out += '</div>';
     out += '<div class="reader-end"><button type="button" data-close-reader>글 목록으로 돌아가기</button></div>';
     return out;
   }
